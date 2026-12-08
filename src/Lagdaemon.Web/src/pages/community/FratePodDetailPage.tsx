@@ -40,7 +40,7 @@ export default function FratePodDetailPage() {
       <Link to="/frate" style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>← Back to Frate Pods</Link>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
         <h1 style={{ marginBottom: 4 }}>{pod.name}</h1>
-        <ShareButton title={`${pod.name} — Frate Pods — Lag Daemon`} text={pod.description} />
+        <ShareButton title={`${pod.name} — Frate Pods — Lag Daemon`} text={pod.description ?? undefined} />
       </div>
       <p style={{ color: 'var(--text-muted)' }}>{pod.description}</p>
       <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>License: {pod.license}</p>
