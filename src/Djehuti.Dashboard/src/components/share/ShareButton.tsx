@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactElement } from 'react'
 import {
   Share2,
   Link as LinkIcon,
@@ -53,7 +53,7 @@ function TelegramGlyph() {
 type ShareLink = {
   key: string
   label: string
-  icon: () => JSX.Element
+  icon: () => ReactElement
   href: string
 }
 

@@ -202,6 +202,33 @@ function Hero() {
   )
 }
 
+function KitShowcase() {
+  return (
+    <section className="kit-showcase" id="kitropolis" aria-labelledby="kit-showcase-title">
+      <div className="kit-showcase-inner">
+        <div className="kit-showcase-label">From the Workshop · Kitropolis</div>
+        <h2 className="kit-showcase-title" id="kit-showcase-title">The Cornerstone Kit</h2>
+        <p className="kit-showcase-subtitle">
+          Snap-together, 3D-printed 1:12 scale building parts. One set of parts, many Victorian houses.
+          Some imagination required.
+        </p>
+        <div className="kit-showcase-video">
+          <video
+            controls
+            preload="metadata"
+            playsInline
+            poster="/videos/kitropolis-cornerstone-showcase-poster.jpg"
+          >
+            <source src="/videos/kitropolis-cornerstone-showcase.mp4" type="video/mp4" />
+            Your browser does not support embedded video.{' '}
+            <a href="/videos/kitropolis-cornerstone-showcase.mp4">Download the Cornerstone Kit video</a>.
+          </video>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function FeaturedPost() {
   const [article, setArticle] = useState<BlogArticle | null>(null)
   const navigate = useNavigate()
@@ -593,6 +620,7 @@ function AppInner() {
       {isHome ? (
         <>
           <Hero />
+          <KitShowcase />
           <SiteStats />
           <PatreonBadge />
           <FeaturedPost />
