@@ -969,6 +969,10 @@ let main args =
 
     app.MapGet("/api/health", Func<string>(fun () -> "ok")) |> ignore
 
+    // Djehuti Suite MCP Gateway (MCP endpoint, OAuth for assistants, agent hub, dashboard)
+    (try Gateway.ensureSchema () with ex -> printfn "[Gateway] schema init failed: %s" ex.Message)
+    Gateway.mapEndpoints app
+
     // Creation Remote signaling relay (Creation-Suite #83, CR-M2/M4). Query
     // string, not headers -- WebSocket upgrade requests from every client
     // here (JUCE, Kotlin/OkHttp) can set query params without friction.
