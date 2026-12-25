@@ -61,6 +61,7 @@
     <Compile Include="BetaTesterRepository.fs" />
     <Compile Include="RemotePairingRepository.fs" />
     <Compile Include="RemoteSignalingManager.fs" />
+    <Compile Include="Gateway.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 
