@@ -273,7 +273,10 @@ let private invoke (g: Grant) (appId: string) (instance: string) (tool: string) 
                     let instanceId = strOf appNode "instanceId"
                     let nonce = b64url (RandomNumberGenerator.GetBytes 16)
                     let exp = DateTimeOffset.UtcNow.AddMinutes(2.0).ToUnixTimeSeconds()
-                    let canon = $"{jobId}|{instanceId}|{tool}|{cls}|{nonce}|{exp}|{g.UserId}|{sha256Hex argsJson}"
+                    // The assistant's identity (grant + display name) is signed too, so the local service can route its
+                    // conversation to the right per-assistant panel and nobody can speak as another assistant.
+                    let assistantName = Convert.ToBase64String(Encoding.UTF8.GetBytes(g.ClientName))
+                    let canon = $"{jobId}|{instanceId}|{tool}|{cls}|{nonce}|{exp}|{g.UserId}|{g.Id}|{assistantName}|{sha256Hex argsJson}"
                     let msg = JsonObject()
                     msg["type"] <- JsonValue.Create "call"
                     msg["id"] <- JsonValue.Create jobId
@@ -284,6 +287,8 @@ let private invoke (g: Grant) (appId: string) (instance: string) (tool: string) 
                     msg["nonce"] <- JsonValue.Create nonce
                     msg["exp"] <- JsonValue.Create exp
                     msg["userId"] <- JsonValue.Create(g.UserId.ToString())
+                    msg["grantId"] <- JsonValue.Create(g.Id.ToString())
+                    msg["assistantName"] <- JsonValue.Create assistantName
                     msg["sig"] <- JsonValue.Create(hmacHex agent.Key canon)
                     do! agent.SendAsync(msg.ToJsonString())
                     do! waitJob job waitSec
